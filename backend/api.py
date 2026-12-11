@@ -1,7 +1,13 @@
-
+from pydantic import BaseModel
 from fastapi import FastAPI
 
 app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    course: str
+    year: int
+    attendance: float
 
 @app.get("/")
 def home():
@@ -20,3 +26,9 @@ def get_student():
         "status": "Eligible"
     }
 
+@app.post("/student")
+def create_student(student: Student):
+    return {
+        "message": "Student data received successfully",
+        "student": student
+    }
